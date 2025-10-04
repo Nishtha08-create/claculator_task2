@@ -1,0 +1,111 @@
+/* Universal Reset and Box Sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif; /* Changed font for a modern look */
+    font-weight: 500;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    /* --- NEW CREAMY BACKGROUND --- */
+    background: #e0eab8; /* Cream/Beige color */
+    /* ----------------------------- */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Calculator Grid Layout (Square Shape) */
+.calculator {
+    display: grid;
+    /* Define explicit size for a square look */
+    width: 440px; 
+    height: 620px;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    grid-template-rows: minmax(140px, auto) repeat(5, 1fr); /* 5 equal rows for buttons */
+    /* --- BLACK THEME --- */
+    background-color: #1c1c1c; 
+    padding: 20px;
+    /* Square and sharp edges */
+    border-radius: 15px; 
+    box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.2); 
+    border: 3px solid #333;
+}
+
+/* Display Styling (Black Screen) */
+.display {
+    grid-column: 1 / -1;
+    background-color: #000000; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 15px;
+    word-wrap: break-word;
+    word-break: break-all;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.6); /* Lighter grey for previous number */
+    font-size: 1.6rem;
+    height: 30px; 
+}
+
+.current-operand {
+    color: #ffffff; /* Pure white for current number */
+    font-size: 4rem;
+}
+
+/* Button Styling (Dark Grey Buttons) */
+.calculator button {
+    cursor: pointer;
+    font-size: 2.2rem;
+    border: none;
+    outline: none;
+    background-color: #333333; /* Darker grey for standard buttons */
+    color: #ffffff;
+    margin: 6px;
+    border-radius: 8px;
+    transition: all 0.15s ease-in-out;
+}
+
+.calculator button:hover {
+    background-color: #444444;
+}
+
+/* Operation and Special Buttons */
+[data-operation] {
+    background-color: #00bcd4; /* Cyan/Neon Blue for operations */
+    color: #1c1c1c; /* Black text on neon */
+    font-weight: 700;
+}
+
+[data-operation]:hover {
+    background-color: #00e5ff;
+}
+
+.control-btn {
+    background-color: #ff6347; /* Coral Red for AC/DEL */
+    color: white;
+}
+
+.control-btn:hover {
+    background-color: #ff7860;
+}
+
+.equals {
+    background-color: #4caf50; /* Clean Green for Equals */
+}
+
+.equals:hover {
+    background-color: #66bb6a;
+}
+
+/* Spanning Buttons */
+.span-two {
+    grid-column: span 2;
+}
